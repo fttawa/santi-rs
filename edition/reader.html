@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23f7f5ed'/%3E%3Cg fill='none' stroke='%23262c2b' stroke-width='2.4' transform='rotate(-28 32 32)'%3E%3Cellipse cx='32' cy='32' rx='28' ry='13'/%3E%3Cellipse cx='32' cy='32' rx='15' ry='26'/%3E%3C/g%3E%3Cg fill='%23c43f25'%3E%3Ccircle cx='32' cy='32' r='8'/%3E%3Ccircle cx='14' cy='19' r='5'/%3E%3Ccircle cx='55' cy='24' r='4'/%3E%3C/g%3E%3C/svg%3E">
+<title>三体.rs · 可执行读本</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.9"/><path d="M16 16l5 5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1m-1 6h1m-1 6h1"/></symbol>
+<symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+<symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="4.8" transform="rotate(-33 12 12)"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M4.6 11a7.5 7.5 0 0 1 11-5.6M8.7 18.7A7.5 7.5 0 0 0 19.4 13"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v6m-1.5 0h3M12 7.3v.5"/></symbol>
+<symbol id="i-night" viewBox="0 0 24 24"><path d="M20.6 14.4A9 9 0 0 1 9.7 3.1 9 9 0 1 0 20.6 14.4Z"/><path d="M17 3v5m-2.5-2.5h5"/></symbol>
+<symbol id="i-day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
+<symbol id="i-run" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" fill="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C10 4 7 3 2.5 4v15C7 18 10 19 12 21c2-2 5-3 9.5-2V4C17 3 14 4 12 6Zm0 0v15"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h16M4 20h10"/></symbol>
+<symbol id="i-fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="5" r="2.3"/><path d="M6 7.5v9m0-1c0-6 12-1 12-8"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="i-path" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M9 5h7.5a3.5 3.5 0 1 1 0 7h-9a3.5 3.5 0 1 0 0 7H15"/></symbol>
+<symbol id="i-logo" viewBox="0 0 56 52">
+  <g fill="none" stroke="currentColor" stroke-width="1.45">
+    <ellipse cx="28" cy="26" rx="27" ry="10.1" transform="rotate(-32 28 26)"/>
+    <ellipse cx="28" cy="26" rx="11.9" ry="25.5" transform="rotate(-32 28 26)"/>
+    <circle cx="28" cy="26" r="19" opacity=".4" stroke-dasharray="1.1 2.4"/>
+  </g>
+  <circle cx="28" cy="26" r="7.6" fill="var(--red)"/><circle cx="9.6" cy="24.4" r="4.1" fill="currentColor"/><circle cx="48.4" cy="10" r="3.8" fill="var(--red)"/>
+</symbol>
+<!-- PLATES -->
+</defs>
+</svg>
+
+<header class="bar">
+  <div class="brand-area">
+    <button class="icon mobile" id="menu" aria-label="打开章节目录"><svg><use href="#i-list"/></svg></button>
+    <button id="brand" title="回到全书开头" aria-label="三体.rs，回到全书开头">
+      <svg class="logo"><use href="#i-logo"/></svg><span>三体<span class="ext">.rs</span></span>
+    </button>
+    <button class="icon desktop" id="panel" title="收起或展开目录" aria-label="切换目录" aria-expanded="true"><svg><use href="#i-panel"/></svg></button>
+  </div>
+  <nav class="volumes" id="volumes" aria-label="选卷">
+    <button data-volume="1"><em>Ⅰ</em>三体</button>
+    <button data-volume="2"><em>Ⅱ</em>黑暗森林</button>
+    <button data-volume="3"><em>Ⅲ</em>死神永生</button>
+  </nav>
+  <div class="actions">
+    <button id="openPaths" title="沿着一条线索跨卷阅读"><svg><use href="#i-path"/></svg><span>线索</span></button>
+    <button id="openOrbit" title="三体轨道实验"><svg><use href="#i-orbit"/></svg><span>轨道实验</span></button>
+    <div class="rule"></div>
+    <button class="icon" id="theme" aria-label="切换夜间阅读" title="日间 / 夜间"><svg><use href="#i-night"/></svg></button>
+    <button class="icon" id="info" aria-label="读本说明与附录" title="读本说明与附录"><svg><use href="#i-info"/></svg></button>
+  </div>
+</header>
+<div id="screen" hidden></div>
+<aside id="sidebar" aria-label="目录与检索">
+  <div class="side-top">
+    <div id="searchBox">
+      <svg><use href="#i-search"/></svg>
+      <input id="search" type="text" aria-label="搜索全书" placeholder="搜章节、人物或代码" autocomplete="off" autocorrect="off" spellcheck="false">
+      <kbd>/</kbd>
+      <button class="icon" id="clearSearch" title="清除搜索" aria-label="清除搜索" hidden><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="filters">
+      <button data-filter="all">目录</button>
+      <button data-filter="branch"><svg><use href="#i-fork"/></svg>分支</button>
+      <button data-filter="saved"><svg><use href="#i-pin"/></svg>收藏</button>
+    </div>
+  </div>
+  <nav id="contents" aria-label="章节列表"></nav>
+  <div class="side-bottom">
+    <button id="extras"><svg><use href="#i-book"/></svg><span>读本说明与附录</span><svg><use href="#i-next"/></svg></button>
+  </div>
+</aside>
+<main id="reader">
+  <div id="scroll" tabindex="-1">
+    <div class="mast" id="mast">
+      <svg id="plate" class="plate" viewBox="0 0 620 238" aria-hidden="true" preserveAspectRatio="xMaxYMax meet"><use href="#plate1"/></svg>
+      <div class="mast-copy">
+        <div class="eyebrow" id="eyebrow"></div>
+        <h1 id="title"></h1>
+        <p id="intro"></p>
+      </div>
+    </div>
+    <div id="tools">
+      <nav id="modes" aria-label="阅读模式">
+        <button data-mode="pair"><svg><use href="#i-code"/></svg>代码对照</button>
+        <button data-mode="story"><svg><use href="#i-text"/></svg>改写连读</button>
+        <button data-mode="original"><svg><use href="#i-book"/></svg>原著</button>
+      </nav>
+      <div class="tool-end">
+        <button id="smaller" title="减小字号" aria-label="减小字号">A<span>−</span></button>
+        <button id="larger" title="增大字号" aria-label="增大字号">A<span>+</span></button>
+        <span class="rule"></span>
+        <button class="icon" id="savePage" title="收藏本节" aria-label="收藏本节" aria-pressed="false"><svg><use href="#i-pin"/></svg></button>
+      </div>
+    </div>
+    <div id="bodyContent">
+      <div id="pair">
+        <section class="source" aria-label="Rust 源代码">
+          <div class="source-bar">
+            <span class="filename"><span class="rustFile">R</span><span id="filename"></span></span>
+            <div class="fileactions">
+              <button id="copy" title="复制含 main 的程序"><svg><use href="#i-copy"/></svg>复制</button>
+              <button id="download" title="保存含 main 的 .rs 文件" aria-label="下载本节 Rust 文件"><svg><use href="#i-save"/></svg></button>
+              <button id="expand" title="展开完整程序" aria-label="展开完整程序"><svg><use href="#i-expand"/></svg></button>
+            </div>
+          </div>
+          <div class="code" id="code" role="region" aria-label="函数源码"></div>
+          <div class="code-end"><span class="runtime"><i></i><span id="runtime">Rust</span></span><span id="call"></span></div>
+        </section>
+        <section class="result" aria-label="运行结果">
+          <div class="result-head">
+            <h2><svg><use href="#i-terminal"/></svg><span id="outLabel">运行结果</span></h2>
+            <button id="run" title="重新运行当前函数  Ctrl + Enter"><svg><use href="#i-run"/></svg>运行</button>
+          </div>
+          <div id="choices" aria-label="选择剧情分支"></div>
+          <div id="output" aria-live="polite"></div>
+          <p class="annotation" id="note"></p>
+          <button id="lab" class="go" hidden><svg><use href="#i-orbit"/></svg>动手试试三体轨道<svg><use href="#i-right"/></svg></button>
+          <div id="passage">
+            <div class="excerpt-title"><h2>原文选段</h2><button class="go" id="readAt">查看上下文<svg><use href="#i-next"/></svg></button></div>
+            <div id="excerpt"></div>
+          </div>
+        </section>
+      </div>
+      <article id="article" hidden></article>
+      <div id="related"></div>
+    </div>
+  </div>
+  <div class="paginator">
+    <button id="prev"><svg><use href="#i-left"/></svg><span>上一节</span><span class="neighbor"></span></button>
+    <div class="position"><span id="number"></span><span class="track"><i id="progress"></i></span><span>108</span></div>
+    <button id="next"><span class="neighbor"></span><span>下一节</span><svg><use href="#i-right"/></svg></button>
+  </div>
+</main>
+<dialog id="pop" aria-labelledby="dialogTitle">
+  <div class="dialog-head"><h2 id="dialogTitle"></h2><button id="close" class="icon" title="关闭" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+  <div id="dialogBody"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请允许浏览器运行此文件内的脚本，或用 Rust 编译随附的单文件读本。</noscript>
+<script id="book" type="application/json">@@BOOK@@</script>
+<script id="wasm" type="application/octet-stream">@@WASM@@</script>
+<script>/* READER */</script>
+</body>
+</html>

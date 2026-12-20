@@ -147,7 +147,7 @@ pub fn 对手() -> String {
         .enumerate()
         .map(|(位, 人)| {
             let 对手 = 破壁.get(位).unwrap_or(人);
-            format!("{人} 的破壁人，{对手}。")
+            format!("{人}的破壁人，{对手}。")
         })
         .collect::<Vec<_>>()
         .join("\n")
@@ -198,7 +198,7 @@ pub fn 看不见的舰队() -> String {
     let 尘埃 = [0, 1, 1, 0].repeat(1000);
     let 航迹 = 尘埃.windows(2).filter(|窗| *窗 == [0, 1]).count();
     format!(
-        "看清的飞船，零艘。看清的航迹，约 {航迹} 条。\n斐兹罗把望远镜还给天文学家。留给他的借口用完了。"
+        "看清的飞船，零艘。看清的航迹，约 {航迹} 条。\n尘埃原先碍事。今晚，天文学家都得谢谢它。"
     )
 }
 
@@ -517,10 +517,10 @@ pub fn 三个日期() -> String {
 pub fn 猜疑链(互信: bool) -> String {
     fn 想(层: u8, 可信: bool) -> String {
         if 可信 {
-            return "我们都知道对方愿意停手".into();
+            return "我们都知道对方愿意停手。".into();
         }
         if 层 == 0 {
-            return "他愿意停手吗".into();
+            return "他愿意停手吗？".into();
         }
         let 谁 = if 层.is_multiple_of(2) { "他" } else { "我" };
         format!("{谁}在想，{}", 想(层 - 1, false))
@@ -530,7 +530,7 @@ pub fn 猜疑链(互信: bool) -> String {
     } else {
         "火柴在大史手心里，始终没划着。"
     };
-    format!("{}。\n{动作}", 想(3, 互信))
+    format!("{}\n{动作}", 想(3, 互信))
 }
 
 /// 33 雪地工程

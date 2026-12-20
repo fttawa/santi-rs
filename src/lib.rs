@@ -84,22 +84,26 @@ impl Scene {
         }
         if let Some(needle) = query.strip_prefix("text:") {
             return !needle.is_empty()
-                && self.original().is_some_and(|s| text::contains(s, needle));
+                && self
+                    .original()
+                    .is_some_and(|s| text::contains(self.volume, s, needle));
         }
         if query.is_empty() {
             return false;
         }
         [self.book(), self.title, self.name, self.intro, self.note]
             .iter()
-            .any(|s| text::contains(s, query))
+            .any(|s| text::contains(self.volume, s, query))
             || self.id() == query
-            || text::contains(&self.read(false), query)
+            || text::contains(self.volume, &self.read(false), query)
             || self.branch.is_some_and(|b| {
                 b.normal.contains(query)
                     || b.other.contains(query)
-                    || text::contains(&self.read(true), query)
+                    || text::contains(self.volume, &self.read(true), query)
             })
-            || self.original().is_some_and(|s| text::contains(s, query))
+            || self
+                .original()
+                .is_some_and(|s| text::contains(self.volume, s, query))
     }
 }
 

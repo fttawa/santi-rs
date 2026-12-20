@@ -38,6 +38,8 @@ fn story_uses_specific_mechanisms() {
     assert!(死神永生::两舰公决(false).contains("所需 944"));
     assert!(死神永生::两舰公决(true).contains("波纹"));
     assert!(死神永生::地层的邮戳().contains("18906416"));
+    let 冥王星 = 死神永生::入画();
+    assert!(冥王星.find("影像消失").unwrap() < 冥王星.find("声音多留").unwrap());
     assert!(死神永生::归还(true).contains("尚余 5 公斤"));
     assert!(死神永生::归还(false).contains("归还 5 公斤"));
 }
@@ -142,5 +144,6 @@ fn local_edition_or_source_only_is_consistent() {
     for q in ["text:青铜世纪", "text:青铜时代"] {
         let found = execute(&["find", q]).unwrap();
         assert!(found.contains("2.28") && found.contains("3.07"));
+        assert_eq!(found.contains("1.04"), q == "text:青铜时代");
     }
 }

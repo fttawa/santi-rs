@@ -86,7 +86,7 @@ fn search(q: &str) -> Result<String, String> {
             if let Some((i, line)) = t
                 .lines()
                 .enumerate()
-                .find(|(_, line)| text::contains(line, needle))
+                .find(|(_, line)| text::contains(s.volume, line, needle))
             {
                 let pos = line.find(needle).or_else(|| line.find("青铜")).unwrap_or(0);
                 let skip = line[..pos].chars().count().saturating_sub(14);

@@ -53,10 +53,15 @@ impl Scene {
     }
 }
 
-pub fn contains(text: &str, query: &str) -> bool {
+/// Only the last two volumes use these words as alternate names of a ship.
+pub fn contains(volume: usize, text: &str, query: &str) -> bool {
     text.contains(query)
-        || (query.contains("青铜时代") && text.contains(&query.replace("青铜时代", "青铜世纪")))
-        || (query.contains("青铜世纪") && text.contains(&query.replace("青铜世纪", "青铜时代")))
+        || (volume == 3
+            && query.contains("青铜时代")
+            && text.contains(&query.replace("青铜时代", "青铜世纪")))
+        || (volume == 2
+            && query.contains("青铜世纪")
+            && text.contains(&query.replace("青铜世纪", "青铜时代")))
 }
 
 pub fn footnote(volume: usize, number: usize) -> Option<&'static str> {
