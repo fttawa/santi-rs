@@ -1,0 +1,16 @@
+[package]
+name = "santi-rs"
+version = "1.0.0"
+edition = "2024"
+description = "三体.rs · 用 108 个可独立运行的中文 Rust 函数读《三体》三部曲"
+publish = false
+default-run = "santi"
+
+[[bin]]
+name = "santi"
+path = "src/main.rs"
+
+[profile.release]
+strip = true
+opt-level = "s"
+lto = "thin"

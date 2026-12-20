@@ -1,0 +1,8 @@
+/target/
+/preview/
+/local/
+*.epub
+__pycache__/
+/dist/*
+!/dist/santi.rs
+!/dist/santi.html
